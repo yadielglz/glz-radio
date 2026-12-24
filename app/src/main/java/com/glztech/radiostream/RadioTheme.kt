@@ -1,9 +1,7 @@
 package com.glztech.radiostream
 
 import android.app.Activity
-import android.content.Context
-import android.graphics.Bitmap
-import android.graphics.drawable.BitmapDrawable
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
@@ -13,32 +11,25 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
-import coil.Coil
-import coil.request.ImageRequest
-import coil.request.SuccessResult
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 
 internal val GoogleSans = FontFamily(
     Font(R.font.google_sans_regular, FontWeight.Normal),
     Font(R.font.google_sans_bold, FontWeight.Bold)
 )
 
-internal data class SettingChoice(
-    val name: String,
-    val description: String,
-    val color: Color? = null
-)
-
+/**
+ * One flat colour for the tuner face, neutral everywhere else.
+ * [accent] is the same hue tuned for text and icons on the neutral ground.
+ */
 @Immutable
 internal data class GlzPalette(
     val ink: Color,
@@ -53,64 +44,32 @@ internal data class GlzPalette(
     val coral: Color,
     val gold: Color,
     val ok: Color,
+    val face: Color,
+    val faceInk: Color,
+    val faceKey: Color,
+    val needle: Color,
     val isLight: Boolean
 )
 
-internal val DefaultGlzPalette = GlzPalette(
-    ink = Color(0xFFF8FAFC),
-    muted = Color(0xFF9CA3AF),
-    bg = Color(0xFF050A0C),
-    surface = Color(0xFF0B1114),
-    card = Color(0xFF11181C),
-    field = Color(0xFF070D10),
-    stroke = Color(0xFF283338),
-    accent = Color(0xFFF59E0B),
-    onAccent = Color(0xFF0A0F11),
-    coral = Color(0xFFDC5247),
-    gold = Color(0xFFF59E0B),
-    ok = Color(0xFF22C55E),
-    isLight = false
-)
+internal val LocalGlzPalette = staticCompositionLocalOf { buildGlzPalette(light = false, accentName = "Teal") }
 
-internal val LocalGlzPalette = staticCompositionLocalOf { DefaultGlzPalette }
+internal val ThemeChoices = listOf("Auto", "Light", "Dark")
 
-internal val ThemeChoices = listOf(
-    SettingChoice("Signal Noir", "High contrast studio dark", Color(0xFF050A0C)),
-    SettingChoice("Signal Light", "Clean daylight studio with warm amber controls", Color(0xFFF7F4ED)),
-    SettingChoice("Midnight Radio", "Deep black glass, teal signal highlights", Color(0xFF071113)),
-    SettingChoice("Coastal Night", "Cool dark surface with softer blue undertones", Color(0xFF061720)),
-    SettingChoice("Graphite Studio", "Neutral dark gray for long listening sessions", Color(0xFF111315)),
-    SettingChoice("Tropical Dark", "Warm dark base with saturated controls", Color(0xFF11140D))
-)
-
+/** Dial colours, shown as swatches in Settings. */
 internal val AccentChoices = listOf(
-    SettingChoice("Amber", "Warm dial glow", Color(0xFFF59E0B)),
-    SettingChoice("Teal", "Glz classic", Color(0xFF14B8A6)),
-    SettingChoice("Cyan", "Bright broadcast blue", Color(0xFF22D3EE)),
-    SettingChoice("Lime", "Electric tuner green", Color(0xFF84CC16)),
-    SettingChoice("Coral", "Recording-forward red coral", Color(0xFFFB7185))
+    "Teal" to Color(0xFF14B5B1),
+    "Amber" to Color(0xFFF5A524),
+    "Cyan" to Color(0xFF4CC3F0),
+    "Lime" to Color(0xFFA5D23C),
+    "Coral" to Color(0xFFFF8A7A)
 )
 
-internal val LayoutChoices = listOf(
-    SettingChoice("Auto", "Resize from the current screen size"),
-    SettingChoice("Compact", "Tighter cards and controls"),
-    SettingChoice("Comfortable", "Roomier spacing for phones and tablets"),
-    SettingChoice("Large", "Bigger touch targets and calmer density")
-)
-
-internal val PlayerSizeChoices = listOf(
-    SettingChoice("Balanced", "Player stays meaningful without dominating"),
-    SettingChoice("Compact", "More room for stations, streamlined controls"),
-    SettingChoice("Expanded", "Larger artwork, dial, and studio presence")
-)
-
-internal val SleepTimerChoices = listOf(
-    SettingChoice("Off", "Playback continues until you stop it"),
-    SettingChoice("15 minutes", "Stop playback after 15 minutes"),
-    SettingChoice("30 minutes", "Stop playback after 30 minutes"),
-    SettingChoice("45 minutes", "Stop playback after 45 minutes"),
-    SettingChoice("60 minutes", "Stop playback after one hour")
-)
+/** Maps theme names saved by releases before the tuner redesign. */
+internal fun normalizeThemeName(saved: String): String = when (saved) {
+    in ThemeChoices -> saved
+    "Signal Light" -> "Light"
+    else -> "Dark"
+}
 
 private val AppShapes = Shapes(
     extraSmall = RoundedCornerShape(10.dp),
@@ -120,64 +79,48 @@ private val AppShapes = Shapes(
     extraLarge = RoundedCornerShape(30.dp)
 )
 
-internal fun buildGlzPalette(themeName: String, accentName: String): GlzPalette {
-    val light = themeName == "Signal Light"
-    val accent = when (accentName) {
-        "Cyan" -> if (light) Color(0xFF087A91) else Color(0xFF22D3EE)
-        "Lime" -> if (light) Color(0xFF4D7C0F) else Color(0xFF84CC16)
-        "Amber" -> if (light) Color(0xFF9A5B00) else Color(0xFFF59E0B)
-        "Coral" -> if (light) Color(0xFFB4234A) else Color(0xFFFB7185)
-        else -> if (light) Color(0xFF087F73) else Color(0xFF14B8A6)
-    }
-    val onAccent = if (light) Color.White else Color(0xFF061012)
-    val coral = Color(0xFFDC5247)
-    val gold = if (accentName == "Amber") Color(0xFFF59E0B) else Color(0xFFB47C26)
-    val ok = if (light) Color(0xFF15803D) else Color(0xFF22C55E)
+private class DialPaint(val face: Long, val ink: Long, val key: Long, val accent: Long, val needle: Long = 0xFFE8321F)
 
-    return when (themeName) {
-        "Signal Noir" -> GlzPalette(
-            ink = Color(0xFFF8FAFC), muted = Color(0xFF9CA3AF),
-            bg = Color(0xFF050A0C), surface = Color(0xFF0B1114),
-            card = Color(0xFF11181C), field = Color(0xFF070D10),
-            stroke = Color(0xFF283338), accent = accent, onAccent = onAccent,
-            coral = coral, gold = gold, ok = ok, isLight = false
-        )
-        "Signal Light" -> GlzPalette(
-            ink = Color(0xFF172124), muted = Color(0xFF5E6A6E),
-            bg = Color(0xFFF7F4ED), surface = Color(0xFFFFFDF8),
-            card = Color(0xFFFFFFFF), field = Color(0xFFF0ECE3),
-            stroke = Color(0xFFD8D2C7), accent = accent, onAccent = onAccent,
-            coral = coral, gold = gold, ok = ok, isLight = true
-        )
-        "Coastal Night" -> GlzPalette(
-            ink = Color(0xFFE6F7FF), muted = Color(0xFF8CAFC1),
-            bg = Color(0xFF061720), surface = Color(0xFF0B2430),
-            card = Color(0xFF11313E), field = Color(0xFF071D27),
-            stroke = Color(0xFF285163), accent = accent, onAccent = onAccent,
-            coral = coral, gold = gold, ok = ok, isLight = false
-        )
-        "Graphite Studio" -> GlzPalette(
-            ink = Color(0xFFF1F5F9), muted = Color(0xFFA1A1AA),
-            bg = Color(0xFF111315), surface = Color(0xFF1A1D20),
-            card = Color(0xFF23272B), field = Color(0xFF151719),
-            stroke = Color(0xFF3F454B), accent = accent, onAccent = onAccent,
-            coral = coral, gold = gold, ok = ok, isLight = false
-        )
-        "Tropical Dark" -> GlzPalette(
-            ink = Color(0xFFF7FEE7), muted = Color(0xFFB7BE92),
-            bg = Color(0xFF11140D), surface = Color(0xFF1A2012),
-            card = Color(0xFF222B18), field = Color(0xFF151A10),
-            stroke = Color(0xFF3E4B2B), accent = accent, onAccent = onAccent,
-            coral = coral, gold = gold, ok = ok, isLight = false
-        )
-        else -> GlzPalette(
-            ink = Color(0xFFECFDF5), muted = Color(0xFF94A3B8),
-            bg = Color(0xFF071113), surface = Color(0xFF0E1E21),
-            card = Color(0xFF12262A), field = Color(0xFF0B191C),
-            stroke = Color(0xFF234348), accent = accent, onAccent = onAccent,
-            coral = coral, gold = gold, ok = ok, isLight = false
-        )
-    }
+private val DayDials = mapOf(
+    "Teal" to DialPaint(0xFF14B5B1, 0xFF04191B, 0xFF0E9D9A, 0xFF0A716E),
+    "Amber" to DialPaint(0xFFF5A524, 0xFF211300, 0xFFDE9012, 0xFF8A5200),
+    "Cyan" to DialPaint(0xFF4CC3F0, 0xFF02161F, 0xFF30AAD8, 0xFF0A6A90),
+    "Lime" to DialPaint(0xFFA5D23C, 0xFF121B00, 0xFF8FBB29, 0xFF4B6B08),
+    "Coral" to DialPaint(0xFFFF8A7A, 0xFF260703, 0xFFF07160, 0xFFB03A2A, needle = 0xFF260703)
+)
+
+private val NightDials = mapOf(
+    "Teal" to DialPaint(0xFF07575A, 0xFFE8FBFA, 0xFF054547, 0xFF45D0CB),
+    "Amber" to DialPaint(0xFF6B4304, 0xFFFFF3DD, 0xFF553402, 0xFFF9B94C),
+    "Cyan" to DialPaint(0xFF0B4C69, 0xFFE5F7FF, 0xFF073B53, 0xFF6CCFF5),
+    "Lime" to DialPaint(0xFF3B5407, 0xFFF3FFD9, 0xFF2D4203, 0xFFB5DE55),
+    "Coral" to DialPaint(0xFF7A261C, 0xFFFFEAE6, 0xFF611B13, 0xFFFF9C8F, needle = 0xFFFFEAE6)
+)
+
+internal fun buildGlzPalette(light: Boolean, accentName: String): GlzPalette {
+    val dials = if (light) DayDials else NightDials
+    val dial = dials[accentName] ?: dials.getValue("Teal")
+    val ground = if (light) Color.White else Color(0xFF0C1113)
+    val raised = if (light) Color(0xFFEEF2F2) else Color(0xFF182023)
+    return GlzPalette(
+        ink = if (light) Color(0xFF0D1618) else Color(0xFFEDF3F3),
+        muted = if (light) Color(0xFF516165) else Color(0xFF9AABAF),
+        bg = ground,
+        surface = ground,
+        card = raised,
+        field = raised,
+        stroke = if (light) Color(0xFFD8E0E1) else Color(0xFF263135),
+        accent = Color(dial.accent),
+        onAccent = if (light) Color.White else Color(0xFF061012),
+        coral = if (light) Color(0xFFB3261E) else Color(0xFFFF9C8F),
+        gold = if (light) Color(0xFF8A5200) else Color(0xFFF9B94C),
+        ok = if (light) Color(0xFF15703A) else Color(0xFF5BD08A),
+        face = Color(dial.face),
+        faceInk = Color(dial.ink),
+        faceKey = Color(dial.key),
+        needle = Color(dial.needle),
+        isLight = light
+    )
 }
 
 @Composable
@@ -186,14 +129,15 @@ internal fun GlzRadioTheme(
     accentName: String,
     content: @Composable () -> Unit
 ) {
-    val palette = buildGlzPalette(themeName, accentName)
+    val light = when (themeName) {
+        "Light" -> true
+        "Dark" -> false
+        else -> !isSystemInDarkTheme()
+    }
+    val palette = remember(light, accentName) { buildGlzPalette(light, accentName) }
     val view = LocalView.current
     SideEffect {
         val window = (view.context as? Activity)?.window ?: return@SideEffect
-        @Suppress("DEPRECATION")
-        window.statusBarColor = palette.bg.toArgb()
-        @Suppress("DEPRECATION")
-        window.navigationBarColor = palette.bg.toArgb()
         WindowCompat.getInsetsController(window, view).run {
             isAppearanceLightStatusBars = palette.isLight
             isAppearanceLightNavigationBars = palette.isLight
@@ -210,6 +154,11 @@ internal fun GlzRadioTheme(
             background = palette.bg,
             surface = palette.surface,
             surfaceVariant = palette.card,
+            secondaryContainer = palette.card,
+            onSecondaryContainer = palette.ink,
+            surfaceContainer = palette.card,
+            surfaceContainerHigh = palette.card,
+            surfaceContainerHighest = palette.card,
             onBackground = palette.ink,
             onSurface = palette.ink,
             onSurfaceVariant = palette.muted,
@@ -226,6 +175,11 @@ internal fun GlzRadioTheme(
             background = palette.bg,
             surface = palette.surface,
             surfaceVariant = palette.card,
+            secondaryContainer = palette.card,
+            onSecondaryContainer = palette.ink,
+            surfaceContainer = palette.card,
+            surfaceContainerHigh = palette.card,
+            surfaceContainerHighest = palette.card,
             onBackground = palette.ink,
             onSurface = palette.ink,
             onSurfaceVariant = palette.muted,
@@ -256,59 +210,4 @@ internal fun GlzRadioTheme(
             content = content
         )
     }
-}
-
-internal suspend fun extractLogoAmbientColor(
-    context: Context,
-    logoUrl: String?,
-    fallback: Color
-): Color = withContext(Dispatchers.IO) {
-    if (logoUrl.isNullOrBlank()) return@withContext fallback
-    runCatching {
-        val request = ImageRequest.Builder(context)
-            .data(logoUrl)
-            .size(48)
-            .allowHardware(false)
-            .build()
-        val result = Coil.imageLoader(context).execute(request)
-        val bitmap = ((result as? SuccessResult)?.drawable as? BitmapDrawable)?.bitmap
-            ?: return@withContext fallback
-        sampleDominantColor(bitmap, fallback)
-    }.getOrDefault(fallback)
-}
-
-private fun sampleDominantColor(bitmap: Bitmap, fallback: Color): Color {
-    val width = bitmap.width.coerceAtMost(48)
-    val height = bitmap.height.coerceAtMost(48)
-    var bestScore = -1f
-    var bestColor: Int? = null
-    val stepX = (bitmap.width / width).coerceAtLeast(1)
-    val stepY = (bitmap.height / height).coerceAtLeast(1)
-    var y = 0
-    while (y < bitmap.height) {
-        var x = 0
-        while (x < bitmap.width) {
-            val pixel = bitmap.getPixel(x, y)
-            val alpha = (pixel ushr 24) and 0xFF
-            if (alpha >= 180) {
-                val r = (pixel ushr 16) and 0xFF
-                val g = (pixel ushr 8) and 0xFF
-                val b = pixel and 0xFF
-                val max = maxOf(r, g, b)
-                val min = minOf(r, g, b)
-                val sat = if (max == 0) 0f else (max - min).toFloat() / max.toFloat()
-                val lum = (0.299f * r + 0.587f * g + 0.114f * b) / 255f
-                if (lum in 0.16f..0.88f) {
-                    val score = sat * 2.2f + (1f - kotlin.math.abs(lum - 0.52f))
-                    if (score > bestScore) {
-                        bestScore = score
-                        bestColor = pixel
-                    }
-                }
-            }
-            x += stepX
-        }
-        y += stepY
-    }
-    return if (bestColor != null && bestScore > 0.7f) Color(bestColor) else fallback
 }

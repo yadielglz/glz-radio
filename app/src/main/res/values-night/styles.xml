@@ -1,0 +1,7 @@
+<resources>
+    <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">@font/google_sans</item>
+        <item name="android:windowBackground">@color/dial_face</item>
+        <item name="android:colorAccent">#45D0CB</item>
+    </style>
+</resources>

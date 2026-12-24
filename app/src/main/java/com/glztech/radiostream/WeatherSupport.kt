@@ -10,7 +10,6 @@ import android.location.LocationManager
 import android.os.Looper
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -89,52 +88,6 @@ internal data class WeatherForecastDay(
     val rainChance: Int,
     val description: String
 )
-
-internal fun weatherDashboardText(weather: WeatherState): String {
-    return when (weather) {
-        WeatherState.Loading -> "Weather / updating"
-        is WeatherState.Ready -> "${weather.place} · ${weather.temperature.roundToInt()}°F · ${weather.description}"
-        is WeatherState.Error -> "Weather unavailable"
-    }
-}
-
-@Composable
-internal fun MiniWeatherChip(
-    weather: WeatherState,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    val palette = LocalGlzPalette.current
-    val label = when (weather) {
-        WeatherState.Loading -> "Weather…"
-        is WeatherState.Ready -> "${weather.temperature.roundToInt()}°F · ${weather.description}"
-        is WeatherState.Error -> "Weather"
-    }
-    Surface(
-        color = palette.field,
-        shape = RoundedCornerShape(50),
-        modifier = modifier
-            .height(36.dp)
-            .clickable(onClick = onClick)
-            .border(1.dp, palette.stroke, RoundedCornerShape(50))
-    ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(horizontal = 11.dp)
-        ) {
-            Icon(Icons.Filled.Cloud, contentDescription = null, tint = palette.accent, modifier = Modifier.size(16.dp))
-            Spacer(Modifier.width(7.dp))
-            Text(
-                label,
-                color = palette.ink,
-                fontWeight = FontWeight.Bold,
-                fontSize = 12.sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-        }
-    }
-}
 
 @Composable
 internal fun SectionCard(title: String, content: @Composable () -> Unit) {

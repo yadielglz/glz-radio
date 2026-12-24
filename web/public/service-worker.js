@@ -1,13 +1,12 @@
-const CACHE = "glz-radio-v26-1127-1550";
+const CACHE = "glz-radio-v26-1224-0700";
 const SHELL = [
   "/",
   "/index.html",
   "/manifest.webmanifest",
   "/stations.json",
   "/assets/app-icon.png",
-  "/assets/header-banner.png",
-  "/assets/google-sans-regular.ttf",
-  "/assets/google-sans-bold.ttf"
+  "/assets/google-sans-regular.woff2",
+  "/assets/google-sans-bold.woff2"
 ];
 
 self.addEventListener("install", (event) => {

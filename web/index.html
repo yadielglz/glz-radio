@@ -3,15 +3,147 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#050a0c" />
-    <meta name="description" content="Puerto Rico live radio — news, salsa, pop, and local voices on Glz Radio." />
+    <meta name="theme-color" content="#14b5b1" />
+    <meta name="description" content="Live radio from Puerto Rico: FM, AM and online stations on one dial." />
+    <meta property="og:title" content="Glz Radio" />
+    <meta property="og:description" content="Live radio from Puerto Rico: FM, AM and online stations on one dial." />
+    <meta property="og:image" content="https://radio.glztech.com/assets/header-banner.png" />
     <link rel="icon" href="/assets/app-icon.png" />
     <link rel="apple-touch-icon" href="/assets/app-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <title>Glz Radio · Live Puerto Rico Radio</title>
+    <link rel="preload" href="/assets/google-sans-bold.woff2" as="font" type="font/woff2" crossorigin />
+    <title>Glz Radio</title>
+    <script>
+      // Set the theme before first paint so there is no flash.
+      try {
+        const m = localStorage.getItem("glz-mode");
+        if (m === "light" || m === "dark") document.documentElement.dataset.mode = m;
+        document.documentElement.dataset.dial = localStorage.getItem("glz-dial") || "Teal";
+      } catch {}
+    </script>
   </head>
   <body>
-    <div id="app"></div>
+    <a class="skip" href="#guide">Skip to stations</a>
+
+    <section class="face" id="face" aria-label="Tuner">
+      <header class="top wrap">
+        <div class="brand"><b>GL<i>Z</i></b> <span>Radio</span></div>
+        <div class="top-info"><span id="weather"></span><time id="clock"></time></div>
+        <button class="icon-btn" id="open-settings" type="button" aria-label="Settings" data-icon="settings"></button>
+      </header>
+
+      <div class="now wrap">
+        <div class="readout">
+          <div class="freq" id="freq" aria-hidden="true"><span id="freq-num">&nbsp;</span><small id="freq-band"></small></div>
+          <h1 id="now-name">Loading stations</h1>
+          <p id="now-meta">&nbsp;</p>
+        </div>
+        <img class="art" id="art" alt="" src="/assets/app-icon.png" />
+      </div>
+
+      <div class="tuner">
+        <div class="bands wrap" id="bands" role="group" aria-label="Band"></div>
+        <div class="tape-window" id="tape-window" role="slider" tabindex="0" aria-label="Tune" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">
+          <div class="tape" id="tape"></div>
+          <div class="needle" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="controls wrap">
+        <div class="transport">
+          <button class="icon-btn" id="prev" type="button" aria-label="Previous station" data-icon="prev"></button>
+          <button class="play" id="play" type="button" aria-label="Play"></button>
+          <button class="icon-btn" id="next" type="button" aria-label="Next station" data-icon="next"></button>
+          <p class="status" id="status" role="status"></p>
+        </div>
+        <div class="tools">
+          <div class="volume">
+            <button class="icon-btn" id="mute" type="button" aria-label="Mute" data-icon="volume"></button>
+            <input id="volume" type="range" min="0" max="100" aria-label="Volume" />
+          </div>
+          <button class="tool" id="fav" type="button" aria-pressed="false"></button>
+          <button class="tool" id="sleep" type="button"></button>
+          <button class="tool" id="share" type="button"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="keys" aria-label="Presets"><div class="wrap" id="presets"></div></section>
+
+    <main class="wrap" id="guide" tabindex="-1">
+      <section id="recent" aria-labelledby="recent-title" hidden>
+        <h2 id="recent-title">Recent</h2>
+        <div class="recent-row" id="recent-row"></div>
+      </section>
+
+      <div class="guide-head">
+        <h2>Stations</h2>
+        <label class="search"><span data-icon="search"></span>
+          <input id="search" type="search" placeholder="Name, frequency or city" aria-label="Search stations" autocomplete="off" />
+        </label>
+        <select id="city" aria-label="City"></select>
+        <div class="filters" id="filters" role="group" aria-label="Show"></div>
+      </div>
+      <div id="stations" aria-live="off"></div>
+    </main>
+
+    <div class="bar" id="bar" role="region" aria-label="Now playing" inert>
+      <button class="bar-info" id="bar-info" type="button" aria-label="Back to tuner">
+        <span class="bar-freq" id="bar-freq"></span>
+        <span class="bar-text"><b id="bar-name"></b><small id="bar-status"></small></span>
+      </button>
+      <button class="icon-btn bar-skip" id="bar-prev" type="button" aria-label="Previous station" data-icon="prev"></button>
+      <button class="play" id="bar-play" type="button" aria-label="Play"></button>
+      <button class="icon-btn" id="bar-next" type="button" aria-label="Next station" data-icon="next"></button>
+    </div>
+
+    <dialog id="sleep-dialog" aria-labelledby="sleep-title">
+      <form method="dialog">
+        <header><h2 id="sleep-title">Sleep timer</h2><button class="icon-btn" aria-label="Close" data-icon="clear"></button></header>
+        <p>Fades out and stops after:</p>
+        <div class="choices" id="sleep-choices"></div>
+      </form>
+    </dialog>
+
+    <dialog id="preset-dialog" aria-labelledby="preset-title">
+      <form method="dialog">
+        <header><h2 id="preset-title">Preset</h2><button class="icon-btn" aria-label="Close" data-icon="clear"></button></header>
+        <p id="preset-copy"></p>
+        <div class="choices" id="preset-choices"></div>
+      </form>
+    </dialog>
+
+    <dialog id="settings-dialog" aria-labelledby="settings-title">
+      <form method="dialog">
+        <header><h2 id="settings-title">Settings</h2><button class="icon-btn" aria-label="Close" data-icon="clear"></button></header>
+        <h3>Appearance</h3>
+        <div class="choices" id="modes"></div>
+        <h3>Dial color</h3>
+        <div class="dials" id="dials"></div>
+        <h3>Weather</h3>
+        <div class="choices"><button type="button" id="use-location">Use my location</button></div>
+        <h3>Stations</h3>
+        <p id="source"></p>
+        <div class="choices">
+          <button type="button" id="sync">Sync GlzHub</button>
+          <button type="button" id="check">Check streams</button>
+        </div>
+        <ul class="health" id="health" hidden></ul>
+        <div class="keys-help">
+          <h3>Keyboard</h3>
+          <dl>
+            <div><dt>Space</dt><dd>Play or pause</dd></div>
+            <div><dt>← →</dt><dd>Previous, next station</dd></div>
+            <div><dt>↑ ↓</dt><dd>Volume</dd></div>
+            <div><dt>1 – 6</dt><dd>Presets</dd></div>
+            <div><dt>M</dt><dd>Mute</dd></div>
+            <div><dt>/</dt><dd>Search</dd></div>
+          </dl>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status"></div>
     <script type="module" src="/src.js"></script>
   </body>
 </html>

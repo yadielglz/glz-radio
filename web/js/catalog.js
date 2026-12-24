@@ -150,42 +150,47 @@ async function fetchJsonWithTimeout(url, timeoutMs = 6500) {
   }
 }
 
-export async function loadStationCatalog() {
+function readCache() {
+  try {
+    const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+    // Older releases also cached the bundled list here; only trust GlzHub copies.
+    return cached?.source === "GlzHub" && cached.stations?.length ? cached : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * GlzHub is the source of truth. `onInterim` receives the last GlzHub copy (or the
+ * bundled list on a first visit) right away, so the page never waits on the network.
+ */
+export async function loadStationCatalog(onInterim) {
+  const cached = readCache();
+  if (cached) onInterim?.({ stations: cached.stations, source: "Saved from GlzHub", updatedAt: cached.updatedAt });
+
   let localRaw = [];
   try {
     const localData = await fetchJsonWithTimeout(LOCAL_CATALOG_URL, 4000);
     if (Array.isArray(localData)) localRaw = localData;
   } catch {
-    // Offline fallback handled via cache below
+    // Only used for enrichment and first-visit fallback.
   }
+  const bundled = { stations: parseCatalogPayload(localRaw), source: "Bundled list", updatedAt: Date.now() };
+  if (!cached && bundled.stations.length) onInterim?.(bundled);
 
   try {
-    const hubData = await fetchJsonWithTimeout(GLZHUB_CATALOG_URL, 6000);
-    const parsed = parseCatalogPayload(hubData, localRaw);
-    if (parsed.length > 0) {
-      localStorage.setItem(CACHE_KEY, JSON.stringify({ source: "GlzHub", updatedAt: Date.now(), stations: parsed }));
-      return { stations: parsed, source: "GlzHub Live", updatedAt: Date.now() };
+    const stations = parseCatalogPayload(await fetchJsonWithTimeout(GLZHUB_CATALOG_URL, 6000), localRaw);
+    if (stations.length) {
+      const updatedAt = Date.now();
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify({ source: "GlzHub", updatedAt, stations }));
+      } catch {
+        // Storage full or blocked; live data still works.
+      }
+      return { stations, source: "GlzHub", updatedAt };
     }
   } catch {
-    // Fall back to local stations.json or cached catalog
+    // Offline or GlzHub down.
   }
-
-  if (localRaw.length > 0) {
-    const parsedLocal = parseCatalogPayload(localRaw, []);
-    if (parsedLocal.length > 0) {
-      localStorage.setItem(CACHE_KEY, JSON.stringify({ source: "Catalog", updatedAt: Date.now(), stations: parsedLocal }));
-      return { stations: parsedLocal, source: "Local Catalog", updatedAt: Date.now() };
-    }
-  }
-
-  try {
-    const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
-    if (cached?.stations?.length) {
-      return { stations: cached.stations, source: `${cached.source} (Cached)`, updatedAt: cached.updatedAt };
-    }
-  } catch {
-    // Ignore malformed cache
-  }
-
-  return { stations: [], source: "Unavailable", updatedAt: Date.now() };
+  return cached ? { ...cached, source: "Saved from GlzHub" } : bundled;
 }

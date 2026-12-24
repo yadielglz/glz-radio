@@ -1,11 +1,11 @@
 {
   "name": "Glz Radio",
   "short_name": "Glz Radio",
-  "description": "Puerto Rico radio, live.",
+  "description": "Live radio from Puerto Rico on one dial.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#071113",
-  "theme_color": "#071113",
+  "background_color": "#0c1113",
+  "theme_color": "#14b5b1",
   "icons": [
     {
       "src": "/assets/app-icon.png",
