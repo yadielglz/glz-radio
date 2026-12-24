@@ -99,7 +99,7 @@ internal fun WakeUpAlarmSheet(
         )
 
         Surface(
-            color = palette.card,
+            color = palette.bg,
             shape = RoundedCornerShape(20.dp),
             modifier = Modifier.fillMaxWidth().border(1.dp, palette.stroke, RoundedCornerShape(20.dp))
         ) {
@@ -115,10 +115,10 @@ internal fun WakeUpAlarmSheet(
                     fontSize = 38.sp
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilledTonalButton(onClick = { hour = (hour + 23) % 24 }) { Text("−1 hr") }
-                    FilledTonalButton(onClick = { hour = (hour + 1) % 24 }) { Text("+1 hr") }
-                    FilledTonalButton(onClick = { minute = (minute + 55) % 60 }) { Text("−5 m") }
-                    FilledTonalButton(onClick = { minute = (minute + 5) % 60 }) { Text("+5 m") }
+                    ChoiceButton("−1h", false, Modifier.weight(1f)) { hour = (hour + 23) % 24 }
+                    ChoiceButton("+1h", false, Modifier.weight(1f)) { hour = (hour + 1) % 24 }
+                    ChoiceButton("−5m", false, Modifier.weight(1f)) { minute = (minute + 55) % 60 }
+                    ChoiceButton("+5m", false, Modifier.weight(1f)) { minute = (minute + 5) % 60 }
                 }
             }
         }
@@ -127,6 +127,7 @@ internal fun WakeUpAlarmSheet(
         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             items(stations, key = { it.name }) { station ->
                 FilterChip(
+                    colors = chipColors(),
                     selected = selectedStation == station.name,
                     onClick = { selectedStation = station.name },
                     label = { Text(station.name, maxLines = 1, overflow = TextOverflow.Ellipsis) }

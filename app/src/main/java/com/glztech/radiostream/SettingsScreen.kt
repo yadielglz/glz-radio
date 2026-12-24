@@ -29,6 +29,7 @@ import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Radio
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -215,4 +216,13 @@ internal fun ChoiceButton(label: String, on: Boolean, modifier: Modifier = Modif
             fontSize = 16.sp
         )
     }
+}
+
+@Composable
+internal fun chipColors() = LocalGlzPalette.current.let { palette ->
+    FilterChipDefaults.filterChipColors(
+        labelColor = palette.ink,
+        selectedContainerColor = palette.ink,
+        selectedLabelColor = palette.bg
+    )
 }

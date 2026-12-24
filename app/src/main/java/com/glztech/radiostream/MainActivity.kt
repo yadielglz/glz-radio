@@ -1338,6 +1338,7 @@ private fun StationEditorSheet(
         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             item {
                 FilterChip(
+                    colors = chipColors(),
                     selected = originalName == null,
                     onClick = { loadStation(null) },
                     label = { Text("+ New") }
@@ -1346,6 +1347,7 @@ private fun StationEditorSheet(
             items(stations, key = { it.name }) { station ->
                 val probe = probeResults[station.name]
                 FilterChip(
+                    colors = chipColors(),
                     selected = selectedName == station.name,
                     onClick = { loadStation(station) },
                     label = {
@@ -1594,13 +1596,13 @@ private fun ScheduleDVRSheet(
             Text("Start in", color = palette.ink, fontWeight = FontWeight.Bold)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf(0 to "Now", 5 to "5 min", 15 to "15 min", 30 to "30 min").forEach { (min, label) ->
-                    FilterChip(selected = selectedDelay == min, onClick = { selectedDelay = min }, label = { Text(label) })
+                    FilterChip(colors = chipColors(), selected = selectedDelay == min, onClick = { selectedDelay = min }, label = { Text(label) })
                 }
             }
             Text("Record for", color = palette.ink, fontWeight = FontWeight.Bold)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf(15 to "15m", 30 to "30m", 60 to "60m", 120 to "2 hrs").forEach { (min, label) ->
-                    FilterChip(selected = selectedDuration == min, onClick = { selectedDuration = min }, label = { Text(label) })
+                    FilterChip(colors = chipColors(), selected = selectedDuration == min, onClick = { selectedDuration = min }, label = { Text(label) })
                 }
             }
             Spacer(Modifier.height(6.dp))

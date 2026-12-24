@@ -1,16 +1,16 @@
 # Glz Radio Web
 
-Installable browser version of Glz Radio (`v26.1127.1550`), designed for static
+Installable browser version of Glz Radio (`v26.1224.0700`), designed for static
 deployment on Vercel (`radio.glztech.com`). Stations sync live from GlzHub
-(`https://glzhub.glztech.com/api/v1/radio/stations`) with `/stations.json`
-metadata enrichment and offline caching. Station audio is requested directly
-from each broadcaster; Vercel does not relay the audio.
+(`https://glzhub.glztech.com/api/v1/radio/stations`). The last GlzHub copy is
+shown immediately on load and used when GlzHub is unreachable; `/stations.json`
+only fills in missing details and covers a first visit offline. Audio is requested
+directly from each broadcaster; Vercel does not relay it.
 
-Features include 6 studio themes & 5 accents, car-style Presets (1–6), Recently
-Played shelf, live spectrum visualizer, interactive FM/AM frequency dial,
-desktop & mobile player parity with volume/mute and sleep timer, deep-link
-station sharing (`?station=...`), keyboard shortcuts (`?`), auto-reconnect, and
-live stream health diagnostics.
+The page is one tuner face (draggable dial, presets 1-6, sleep timer with
+fade-out, sharing via `?station=...`) above a searchable station guide. Appearance
+is Auto, Light or Dark plus five dial colors. Keyboard shortcuts are listed in
+Settings. Dropped streams reconnect automatically.
 
 ## Local development
 
@@ -54,8 +54,8 @@ to change.
 ## Browser limitations
 
 Browsers block plain-HTTP audio on an HTTPS page. The current Radio Once and La
-X catalog entries therefore show a clear message instead of attempting mixed
-content. Their web playback requires replacement HTTPS stream URLs.
+X catalog entries are therefore marked "Android app only" instead of attempting
+mixed content. Their web playback requires replacement HTTPS stream URLs.
 
 Android Auto, native APK updates, native background services, and native stream
 recording are intentionally not part of the web version.

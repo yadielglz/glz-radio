@@ -19,6 +19,7 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
 
 internal val GoogleSans = FontFamily(
@@ -199,7 +200,7 @@ internal fun GlzRadioTheme(
                 titleLarge = MaterialTheme.typography.titleLarge.copy(fontFamily = GoogleSans, fontWeight = FontWeight.Bold),
                 titleMedium = MaterialTheme.typography.titleMedium.copy(fontFamily = GoogleSans, fontWeight = FontWeight.Bold),
                 titleSmall = MaterialTheme.typography.titleSmall.copy(fontFamily = GoogleSans, fontWeight = FontWeight.Bold),
-                bodyLarge = MaterialTheme.typography.bodyLarge.copy(fontFamily = GoogleSans),
+                bodyLarge = MaterialTheme.typography.bodyLarge.copy(fontFamily = GoogleSans, letterSpacing = 0.sp),
                 bodyMedium = MaterialTheme.typography.bodyMedium.copy(fontFamily = GoogleSans),
                 bodySmall = MaterialTheme.typography.bodySmall.copy(fontFamily = GoogleSans),
                 labelLarge = MaterialTheme.typography.labelLarge.copy(fontFamily = GoogleSans, fontWeight = FontWeight.Bold),

@@ -614,6 +614,7 @@ internal fun StationLogo(url: String?, sizeDp: Int) {
         model = url?.takeIf { it.isNotBlank() } ?: R.drawable.app_icon,
         contentDescription = null,
         contentScale = ContentScale.Fit,
+        placeholder = fallback,
         error = fallback,
         modifier = Modifier
             .size(sizeDp.dp)

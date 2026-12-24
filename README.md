@@ -1,6 +1,6 @@
 # Glz Radio
 
-**Current Android release:** `26.1127.1550`
+**Current Android release:** `26.1224.0700`
 
 Native Android radio streaming app and installable Web PWA for Puerto Rico live radio, synced live from GlzHub (`https://glzhub.glztech.com/api/v1/radio/stations`).
 
@@ -8,22 +8,20 @@ An installable browser version is available in [`web/`](web/README.md). It is
 configured for deployment from GitHub to Vercel with `radio.glztech.com` as the
 custom domain.
 
-Glz Radio is a full native Android application built with Jetpack Compose and
-Media3, featuring a Studio Now Playing experience with dynamic logo ambient glow,
-live spectrum visualizer, tactile analog frequency dial, car-style Quick Presets
-(1–6), Recently Played history (including Android Auto), inline Band & City
-filtering, ICY-preserving local timeshift rewind, Wake-Up Radio Alarm with gentle
-fade-in, Sleep Timer, stream health testing, scheduled DVR recording, local
-weather, and signed self-updates for the friends-and-family prerelease channel.
+The app is a tuner. The home screen is one flat-colour dial face: a large
+frequency readout, a draggable FM / AM / Online tape with stations at their true
+spacing, and six preset keys (tap to tune, hold to store). Below it is a station
+guide led by frequency, with search, city and band filters. The full player adds
+live rewind, recording, scheduled recording, sleep timer and wake-up alarm.
+Android Auto, stream testing, local weather and signed self-updates are included.
 
-The default visual preset is Signal Noir with an Amber accent. Playback
-continues when the app is backgrounded or the screen is locked. Swiping the
-task away from Android Recents stops idle sessions while preserving active
-Android Auto playback.
+Built with Jetpack Compose and Media3. Playback continues in the background or
+with the screen locked. Swiping the task away from Recents stops idle sessions
+while preserving active Android Auto playback.
 
-Google Sans is bundled with the APK and applied to all Compose and platform
-text styles. Signal Light provides a high-contrast daylight alternative to the
-dark studio themes (available on both Android and Web).
+Appearance is Auto, Light or Dark, plus five dial colors (Teal by default).
+Themes and accents saved by earlier releases are mapped to the closest match.
+Google Sans is bundled and used throughout.
 
 Permissions are intentionally narrow: Internet for streams/weather and approximate location for local weather. Recordings live in app-specific storage, so broad storage access is not requested.
 
