@@ -23,8 +23,8 @@ android {
         targetSdk 37
         // Keep versionCode monotonically increasing: Android uses it (not Git tags)
         // to decide whether an APK can upgrade the installed application.
-        versionCode 312240700
-        versionName "26.1224.0700"
+        versionCode 312240300
+        versionName "26.1224.0300"
     }
 
     buildFeatures {

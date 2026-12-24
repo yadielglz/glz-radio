@@ -2,7 +2,7 @@
   "name": "glz-radio-web",
   "private": true,
   "type": "module",
-  "version": "26.1224.0700",
+  "version": "26.1224.0300",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

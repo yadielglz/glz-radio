@@ -1,6 +1,6 @@
 # Glz Radio Web
 
-Installable browser version of Glz Radio (`v26.1224.0700`), designed for static
+Installable browser version of Glz Radio (`v26.1224.0300`), designed for static
 deployment on Vercel (`radio.glztech.com`). Stations sync live from GlzHub
 (`https://glzhub.glztech.com/api/v1/radio/stations`). The last GlzHub copy is
 shown immediately on load and used when GlzHub is unreachable; `/stations.json`

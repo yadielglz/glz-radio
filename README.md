@@ -1,6 +1,6 @@
 # Glz Radio
 
-**Current Android release:** `26.1224.0700`
+**Current Android release:** `26.1224.0300`
 
 Native Android radio streaming app and installable Web PWA for Puerto Rico live radio, synced live from GlzHub (`https://glzhub.glztech.com/api/v1/radio/stations`).
 

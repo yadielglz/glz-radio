@@ -1,4 +1,4 @@
-const CACHE = "glz-radio-v26-1224-0700";
+const CACHE = "glz-radio-v26-1224-0300";
 const SHELL = [
   "/",
   "/index.html",
