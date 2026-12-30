@@ -46,17 +46,17 @@ private struct StationRow: View {
                 StationLogo(url: station.logoUrl, size: 44)
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(spacing: 5) {
-                        Text(station.name).font(.body.weight(current ? .semibold : .regular)).foregroundStyle(current ? Color.accentColor : .primary)
-                        if saved { Image(systemName: "heart.fill").font(.caption2).foregroundStyle(.secondary).accessibilityLabel("Saved") }
+                        Text(station.name).font(.body.weight(current ? .semibold : .regular)).foregroundStyle(current ? Color.accentColor : Color.primary)
+                        if saved { Image(systemName: "heart.fill").font(.caption2).foregroundStyle(Color.secondary).accessibilityLabel("Saved") }
                     }
-                    Text(station.summary(withCallSign: false)).font(.subheadline).foregroundStyle(.secondary)
+                    Text(station.summary(withCallSign: false)).font(.subheadline).foregroundStyle(Color.secondary)
                 }
                 .lineLimit(1)
                 Spacer(minLength: 0)
                 if current, player.state == .playing {
                     Image(systemName: "waveform").symbolEffect(.variableColor.iterative).foregroundStyle(.tint).accessibilityLabel("Playing")
                 }
-                if let reading = station.frequencyText { Text(reading).monospacedDigit().foregroundStyle(.secondary) }
+                if let reading = station.frequencyText { Text(reading).monospacedDigit().foregroundStyle(Color.secondary) }
             }
         }
         .swipeActions { saveButton(saved).tint(.pink) }

@@ -43,8 +43,6 @@ jobs:
         if: always()
         run: |
           xcrun xcresulttool export attachments --path build/ui.xcresult --output-path build/screenshots || true
-          for f in build/screenshots/*.png; do sips -Z 900 -s format jpeg -s formatOptions 45 "$f" --out "$f.jpg" >/dev/null; echo "SHOT $(basename "$f") $(base64 -i "$f.jpg")"; done # TEMP
-          jq -r '.. | .suggestedHumanReadableName? // empty' build/screenshots/manifest.json || true
           test "${{ steps.live.outcome }}" = success || echo "::warning::Live playback check failed. See the log and screenshots."
       - uses: actions/upload-artifact@v4
         if: always()
