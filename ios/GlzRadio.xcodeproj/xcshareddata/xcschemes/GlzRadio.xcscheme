@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Scheme version="1.7">
+   <BuildAction parallelizeBuildables="YES" buildImplicitDependencies="YES">
+      <BuildActionEntries>
+         <BuildActionEntry buildForTesting="YES" buildForRunning="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="6C5A00000000000000000019" BuildableName="GlzRadio.app" BlueprintName="GlzRadio" ReferencedContainer="container:GlzRadio.xcodeproj"/></BuildActionEntry>
+      </BuildActionEntries>
+   </BuildAction>
+   <TestAction buildConfiguration="Debug" shouldUseLaunchSchemeArgsEnv="YES">
+      <Testables>
+         <TestableReference skipped="NO"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="6C5A00000000000000000022" BuildableName="GlzRadioTests.xctest" BlueprintName="GlzRadioTests" ReferencedContainer="container:GlzRadio.xcodeproj"/></TestableReference>
+         <TestableReference skipped="NO"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="6C5A0000000000000000002A" BuildableName="GlzRadioUITests.xctest" BlueprintName="GlzRadioUITests" ReferencedContainer="container:GlzRadio.xcodeproj"/></TestableReference>
+      </Testables>
+   </TestAction>
+   <LaunchAction buildConfiguration="Debug">
+      <BuildableProductRunnable><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="6C5A00000000000000000019" BuildableName="GlzRadio.app" BlueprintName="GlzRadio" ReferencedContainer="container:GlzRadio.xcodeproj"/></BuildableProductRunnable>
+   </LaunchAction>
+   <ArchiveAction buildConfiguration="Release" revealArchiveInOrganizer="YES"/>
+</Scheme>

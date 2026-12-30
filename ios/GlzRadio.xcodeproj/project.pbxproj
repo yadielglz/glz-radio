@@ -1,0 +1,205 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 77;
+	objects = {
+		6C5A0000000000000000000D /* stations.json in Resources */ = {isa = PBXBuildFile; fileRef = 6C5A0000000000000000000E; };
+		6C5A0000000000000000000E /* stations.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = stations.json; path = ../web/public/stations.json; sourceTree = SOURCE_ROOT; };
+		6C5A00000000000000000013 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		6C5A00000000000000000014 /* GlzRadio.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GlzRadio.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6C5A00000000000000000015 /* GlzRadio */ = {isa = PBXFileSystemSynchronizedRootGroup; path = GlzRadio; sourceTree = "<group>"; };
+		6C5A00000000000000000016 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		6C5A00000000000000000017 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		6C5A00000000000000000018 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (6C5A0000000000000000000D); runOnlyForDeploymentPostprocessing = 0; };
+		6C5A00000000000000000019 /* GlzRadio */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6C5A00000000000000000006;
+			buildPhases = (6C5A00000000000000000016, 6C5A00000000000000000017, 6C5A00000000000000000018);
+			buildRules = ();
+			dependencies = ();
+			fileSystemSynchronizedGroups = (6C5A00000000000000000015);
+			name = GlzRadio;
+			productName = GlzRadio;
+			productReference = 6C5A00000000000000000014;
+			productType = "com.apple.product-type.application";
+		};
+		6C5A0000000000000000001A /* GlzRadioTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GlzRadioTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		6C5A0000000000000000001B /* GlzRadioTests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = GlzRadioTests; sourceTree = "<group>"; };
+		6C5A0000000000000000001C = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		6C5A0000000000000000001D = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		6C5A0000000000000000001E = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		6C5A0000000000000000001F = {isa = PBXContainerItemProxy; containerPortal = 6C5A00000000000000000020; proxyType = 1; remoteGlobalIDString = 6C5A00000000000000000019; remoteInfo = GlzRadio; };
+		6C5A00000000000000000021 = {isa = PBXTargetDependency; target = 6C5A00000000000000000019; targetProxy = 6C5A0000000000000000001F; };
+		6C5A00000000000000000022 /* GlzRadioTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6C5A00000000000000000009;
+			buildPhases = (6C5A0000000000000000001C, 6C5A0000000000000000001D, 6C5A0000000000000000001E);
+			buildRules = ();
+			dependencies = (6C5A00000000000000000021);
+			fileSystemSynchronizedGroups = (6C5A0000000000000000001B);
+			name = GlzRadioTests;
+			productName = GlzRadioTests;
+			productReference = 6C5A0000000000000000001A;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		6C5A00000000000000000023 /* GlzRadioUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GlzRadioUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		6C5A00000000000000000024 /* GlzRadioUITests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = GlzRadioUITests; sourceTree = "<group>"; };
+		6C5A00000000000000000025 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		6C5A00000000000000000026 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		6C5A00000000000000000027 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		6C5A00000000000000000028 = {isa = PBXContainerItemProxy; containerPortal = 6C5A00000000000000000020; proxyType = 1; remoteGlobalIDString = 6C5A00000000000000000019; remoteInfo = GlzRadio; };
+		6C5A00000000000000000029 = {isa = PBXTargetDependency; target = 6C5A00000000000000000019; targetProxy = 6C5A00000000000000000028; };
+		6C5A0000000000000000002A /* GlzRadioUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6C5A0000000000000000000C;
+			buildPhases = (6C5A00000000000000000025, 6C5A00000000000000000026, 6C5A00000000000000000027);
+			buildRules = ();
+			dependencies = (6C5A00000000000000000029);
+			fileSystemSynchronizedGroups = (6C5A00000000000000000024);
+			name = GlzRadioUITests;
+			productName = GlzRadioUITests;
+			productReference = 6C5A00000000000000000023;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		6C5A0000000000000000002B /* Products */ = {isa = PBXGroup; children = (6C5A00000000000000000014, 6C5A0000000000000000001A, 6C5A00000000000000000023); name = Products; sourceTree = "<group>"; };
+		6C5A0000000000000000002C /* Shared */ = {isa = PBXGroup; children = (6C5A0000000000000000000E); name = Shared; sourceTree = "<group>"; };
+		6C5A0000000000000000002D = {isa = PBXGroup; children = (6C5A00000000000000000015, 6C5A0000000000000000001B, 6C5A00000000000000000024, 6C5A0000000000000000002C, 6C5A00000000000000000013, 6C5A0000000000000000002B); sourceTree = "<group>"; };
+		6C5A00000000000000000020 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {BuildIndependentTargetsInParallel = 1; TargetAttributes = {6C5A0000000000000000002A = {TestTargetID = 6C5A00000000000000000019; }; 6C5A00000000000000000022 = {TestTargetID = 6C5A00000000000000000019; }; }; };
+			buildConfigurationList = 6C5A00000000000000000003;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base);
+			mainGroup = 6C5A0000000000000000002D;
+			productRefGroup = 6C5A0000000000000000002B;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (6C5A00000000000000000019, 6C5A00000000000000000022, 6C5A0000000000000000002A);
+		};
+		6C5A00000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		6C5A00000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		6C5A00000000000000000003 /* Project configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (6C5A00000000000000000001, 6C5A00000000000000000002);
+			defaultConfigurationName = Release;
+		};
+		6C5A00000000000000000004 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.glztech.radio;
+			};
+			name = Debug;
+		};
+		6C5A00000000000000000005 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.glztech.radio;
+			};
+			name = Release;
+		};
+		6C5A00000000000000000006 /* App configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (6C5A00000000000000000004, 6C5A00000000000000000005);
+			defaultConfigurationName = Release;
+		};
+		6C5A00000000000000000007 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.glztech.radio.tests;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GlzRadio.app/GlzRadio";
+			};
+			name = Debug;
+		};
+		6C5A00000000000000000008 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.glztech.radio.tests;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GlzRadio.app/GlzRadio";
+			};
+			name = Release;
+		};
+		6C5A00000000000000000009 /* Tests configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (6C5A00000000000000000007, 6C5A00000000000000000008);
+			defaultConfigurationName = Release;
+		};
+		6C5A0000000000000000000A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.glztech.radio.uitests;
+				TEST_TARGET_NAME = GlzRadio;
+			};
+			name = Debug;
+		};
+		6C5A0000000000000000000B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.glztech.radio.uitests;
+				TEST_TARGET_NAME = GlzRadio;
+			};
+			name = Release;
+		};
+		6C5A0000000000000000000C /* UITests configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (6C5A0000000000000000000A, 6C5A0000000000000000000B);
+			defaultConfigurationName = Release;
+		};
+	};
+	rootObject = 6C5A00000000000000000020;
+}
