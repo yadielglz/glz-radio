@@ -8,6 +8,9 @@ An installable browser version is available in [`web/`](web/README.md). It is
 configured for deployment from GitHub to Vercel with `radio.glztech.com` as the
 custom domain.
 
+A native iPhone version is in [`ios/`](ios/README.md), built as an unsigned IPA for
+sideloading.
+
 The app is a tuner. The home screen is one flat-colour dial face: a large
 frequency readout, a draggable FM / AM / Online tape with stations at their true
 spacing, and six preset keys (tap to tune, hold to store). Below it is a station
