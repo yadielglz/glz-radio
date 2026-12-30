@@ -30,9 +30,8 @@ jobs:
         run: |
           id="$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name | test("^iPhone [0-9]+$"))][-1].udid')"
           echo "SIMULATOR=$id" >> "$GITHUB_ENV"
-          xcrun simctl boot "$id"
       - name: Build
-        run: xcodebuild build-for-testing -quiet -project GlzRadio.xcodeproj -scheme GlzRadio -destination "id=$SIMULATOR" -derivedDataPath build
+        run: xcodebuild build-for-testing -quiet -project GlzRadio.xcodeproj -scheme GlzRadio -destination "generic/platform=iOS Simulator" -derivedDataPath build ARCHS=arm64
       - name: Unit tests
         run: xcodebuild test-without-building -quiet -project GlzRadio.xcodeproj -scheme GlzRadio -destination "id=$SIMULATOR" -derivedDataPath build -only-testing:GlzRadioTests
       # Plays real stations, so an outage on their side must not block a build.
