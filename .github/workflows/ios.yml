@@ -1,0 +1,105 @@
+name: iOS
+
+on:
+  push:
+    branches: [main, "claude/**"]
+    paths:
+      - "ios/**"
+      - "web/public/stations.json"
+      - ".github/workflows/ios.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+defaults:
+  run:
+    working-directory: ios
+
+jobs:
+  test:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pick a simulator
+        run: |
+          id="$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name | test("^iPhone [0-9]+$"))][-1].udid')"
+          echo "SIMULATOR=$id" >> "$GITHUB_ENV"
+      - name: Build
+        run: xcodebuild build-for-testing -quiet -project GlzRadio.xcodeproj -scheme GlzRadio -destination "generic/platform=iOS Simulator" -derivedDataPath build ARCHS=arm64
+      - name: Unit tests
+        run: xcodebuild test-without-building -quiet -project GlzRadio.xcodeproj -scheme GlzRadio -destination "id=$SIMULATOR" -derivedDataPath build -only-testing:GlzRadioTests
+      # Plays real stations, so an outage on their side must not block a build.
+      - name: Live playback check
+        id: live
+        continue-on-error: true
+        run: xcodebuild test-without-building -project GlzRadio.xcodeproj -scheme GlzRadio -destination "id=$SIMULATOR" -derivedDataPath build -only-testing:GlzRadioUITests -resultBundlePath build/ui.xcresult
+      - name: Export screenshots
+        if: always()
+        run: |
+          xcrun xcresulttool export attachments --path build/ui.xcresult --output-path build/screenshots || true
+          test "${{ steps.live.outcome }}" = success || echo "::warning::Live playback check failed. See the log and screenshots."
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-screenshots
+          path: ios/build/screenshots
+
+  ipa:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build unsigned IPA
+        run: |
+          xcodebuild build -quiet -project GlzRadio.xcodeproj -scheme GlzRadio -configuration Release \
+            -destination "generic/platform=iOS" -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO MARKETING_VERSION="1.0.$GITHUB_RUN_NUMBER" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER"
+          mkdir -p build/out/Payload
+          cp -R build/Build/Products/Release-iphoneos/GlzRadio.app build/out/Payload/
+          cd build/out && zip -qry GlzRadio.ipa Payload
+          test ! -e Payload/GlzRadio.app/embedded.mobileprovision
+          test -f Payload/GlzRadio.app/stations.json
+          plutil -extract CFBundleIdentifier raw Payload/GlzRadio.app/Info.plist
+          plutil -extract CFBundleShortVersionString raw Payload/GlzRadio.app/Info.plist
+          plutil -extract UIApplicationSceneManifest json -o - Payload/GlzRadio.app/Info.plist
+          lipo -archs Payload/GlzRadio.app/GlzRadio
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GlzRadio-ipa
+          path: ios/build/out/GlzRadio.ipa
+          if-no-files-found: error
+
+  # One rolling prerelease. It has no update.json, so the Android updater ignores it.
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: [test, ipa]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      BASE: https://github.com/${{ github.repository }}/releases/download/ios-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: GlzRadio-ipa
+          path: ios
+      - name: Write SideStore source
+        run: |
+          jq --arg version "1.0.$GITHUB_RUN_NUMBER" --arg build "$GITHUB_RUN_NUMBER" --arg date "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            --arg url "$BASE/GlzRadio.ipa" --argjson size "$(stat -c %s GlzRadio.ipa)" \
+            '.apps[0].versions = [{version: $version, buildVersion: $build, date: $date, downloadURL: $url, size: $size, minOSVersion: "17.0"}]' \
+            sidestore.json > source.json
+      - name: Publish
+        run: |
+          gh release view ios-latest >/dev/null 2>&1 || gh release create ios-latest --prerelease --target "$GITHUB_SHA" \
+            --title "Glz Radio for iPhone" --notes "Latest unsigned iPhone build. Install steps: https://github.com/$GITHUB_REPOSITORY/blob/main/ios/README.md"
+          gh release upload ios-latest GlzRadio.ipa source.json --clobber

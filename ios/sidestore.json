@@ -1,0 +1,18 @@
+{
+  "name": "Glz Radio",
+  "identifier": "com.glztech.radio.source",
+  "apps": [
+    {
+      "name": "Glz Radio",
+      "bundleIdentifier": "com.glztech.radio",
+      "developerName": "GlzTech",
+      "subtitle": "Live radio from Puerto Rico",
+      "localizedDescription": "Live radio from Puerto Rico, with a draggable tuner, presets, recording and a sleep timer.",
+      "iconURL": "https://raw.githubusercontent.com/yadielglz/glz-radio/main/web/public/assets/app-icon.png",
+      "tintColor": "#14B5B1",
+      "appPermissions": { "entitlements": [], "privacy": {} },
+      "versions": []
+    }
+  ],
+  "news": []
+}
